@@ -1,1 +1,22 @@
-{"expo":{"name":"Dead County","slug":"dead-county","version":"0.1.0","orientation":"landscape","userInterfaceStyle":"dark","ios":{"supportsTablet":true,"bundleIdentifier":"com.deadcounty.survival"},"android":{"package":"com.deadcounty.survival"}}}
+{
+  "expo": {
+    "name": "Dead County",
+    "slug": "dead-county",
+    "version": "0.1.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.deadcounty.survival"
+    },
+    "android": {
+      "package": "com.deadcounty.survival"
+    },
+    "owner": "timm038s-team",
+    "extra": {
+      "eas": {
+        "projectId": "fede2b5a-4593-4ccc-9b70-8d17e64524ac"
+      }
+    }
+  }
+}
