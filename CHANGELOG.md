@@ -1,3 +1,10 @@
+# Alpha 0.2.4
+- Correct isometric road lane markings and edge lines, additional material wear and window highlights.
+- Merge sorted scenery with the small sorted actor list; stop scheduling animation frames if nothing moves or attacks, preserve idle poses.
+- Cache 16 recently visited route fields and reuse one occupied-tile set per zombie update.
+- Persist graphics quality and zoom independently of the save.
+- Five new regression tests, for 32 total. Device frame rate remains unmeasured.
+
 # Alpha 0.2.3
 - Three graphics modes FAST, HD, ULTRA with distinct animation cadence; HD default. No device FPS claim.
 - Viewport matches actual screen aspect, camera-region cache and precomputed scenery coordinates, memoized actors.

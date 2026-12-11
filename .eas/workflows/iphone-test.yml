@@ -32,4 +32,4 @@ jobs:
       - name: Validate iOS bundle before publishing
         run: npx expo export --platform ios --output-dir dist-ios
       - name: Publish iPhone test branch
-        run: npx --yes eas-cli@latest update --branch iphone-test --platform ios --environment preview --non-interactive --message "Dead County Alpha 0.2.3 - Graphics, frame pacing and stability"
+        run: npx --yes eas-cli@latest update --branch iphone-test --platform ios --environment preview --non-interactive --message "Dead County Alpha 0.2.4 - Scene optimization and details"
