@@ -1,3 +1,13 @@
+# Alpha 0.13.0 — Phase 2 exploration milestone
+- Streamed deterministic 4096 x 4096 ground grid (16,777,216 possible tiles), 32-tile chunks, bounded cache, six district types and ten building types. Procedural, not a handcrafted Zomboid-scale map.
+- Ground floors, upper floors, selected basements, accessible roofs, stairs, doors and windows. Furniture and location-specific containers.
+- 100+ explicit catalog entries, weighted backpack, partial looting, use consumables, persistent dropped items; tools and clothing do not yet have full gameplay effects.
+- Regional map, local minimap, waypoint, discovered districts.
+- Persistent sparse world changes and resident zombie populations. Migration from legacy v1 save.
+- Faster touch repeat, sprint, attack buffer, shove and 500ms zombie wind-up, larger thumb controls.
+- Original isometric rendering adapted to streamed map; HD/FAST/ULTRA retained.
+- Phase 2 remains incomplete against the Project Zomboid depth benchmark. No device performance or native touch tests yet.
+
 # Alpha 0.2.4
 - Correct isometric road lane markings and edge lines, additional material wear and window highlights.
 - Merge sorted scenery with the small sorted actor list; stop scheduling animation frames if nothing moves or attacks, preserve idle poses.
