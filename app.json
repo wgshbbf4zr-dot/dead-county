@@ -17,12 +17,6 @@
       "eas": {
         "projectId": "fede2b5a-4593-4ccc-9b70-8d17e64524ac"
       }
-    },
-    "web": {
-      "output": "single"
-    },
-    "experiments": {
-      "baseUrl": "/dead-county"
     }
   }
 }
