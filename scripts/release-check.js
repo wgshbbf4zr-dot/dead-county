@@ -1,0 +1,1 @@
+const fs=require('node:fs');const checklist=JSON.parse(fs.readFileSync('docs/release-gate.json','utf8'));const pending=checklist.requirements.filter(x=>x.status!=='verified'||!x.evidence);if(pending.length){console.error('Release blocked: '+pending.map(x=>x.id).join(', '));process.exit(1);}console.log('All release acceptance gates verified.');

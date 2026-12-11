@@ -1,3 +1,8 @@
+# 3D development branch (unreleased)
+- Actual perspective-projected 3D meshes, GL depth test, camera orbit/pitch/zoom, camera-relative input, procedural characters and streamed static mesh buffers.
+- Expo GL SDK-compatible native dependency, no gameplay SVG fallback.
+- Release checklist and manual publication gate. Full roadmap not completed; native rendering and device performance unverified.
+
 # Alpha 0.13.0 — Phase 2 exploration milestone
 - Streamed deterministic 8192 x 8192 ground grid (67,108,864 possible tiles), 32-tile chunks, bounded cache, six district types, eight named settlements and twenty building types. Procedural, not a handcrafted Zomboid-scale map.
 - Ground floors, upper floors, selected basements, accessible roofs, stairs, doors and windows. Partitioned rooms, furniture and location-specific containers.

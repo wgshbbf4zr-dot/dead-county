@@ -1,0 +1,65 @@
+{
+  "policy": "No new Expo publication before all requirements verified with evidence",
+  "requirements": [
+    {
+      "id": "3D",
+      "description": "True 3D rendering, camera, occlusion and physical iOS testing",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.3-0.6",
+      "description": "Scalable simulation, streaming, graphical engine and persistent world",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.7-0.13",
+      "description": "Phase 2 world variety, verticality, interaction, maps, thousands of meaningful items, loot",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.14-0.21",
+      "description": "Weapons, combat, AI, injury, medicine, nutrition, sleep, clothing",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.22-0.26",
+      "description": "Character creation, professions, traits, skills and knowledge",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.27-0.35",
+      "description": "Crafting, construction, utilities, food, agriculture, livestock, hunting and production",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.36-0.45",
+      "description": "Vehicles, weather, fire, decay, populations, NPCs, factions and events",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.46-0.50",
+      "description": "Sandbox, audio, music, multiplayer feasibility and modding",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "0.60-0.99",
+      "description": "Content expansion, end-to-end playthroughs, regressions, performance, release candidate",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "1.0",
+      "description": "Project Zomboid comparable depth demonstrated, full device acceptance and free preview",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

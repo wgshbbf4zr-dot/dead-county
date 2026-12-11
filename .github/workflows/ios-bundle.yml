@@ -1,7 +1,7 @@
 name: iOS JavaScript bundle validation
 on:
   push:
-    branches: [phase-2, main]
+    branches: [phase-2, main, full-3d]
   workflow_dispatch:
 jobs:
   bundle:
