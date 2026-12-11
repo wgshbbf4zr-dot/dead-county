@@ -1,0 +1,35 @@
+name: Dead County iPhone test update
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ['main']
+    paths:
+      - 'App.js'
+      - 'index.js'
+      - 'app.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
+      - 'assets/**'
+      - 'tests/**'
+      - '.eas/workflows/iphone-test.yml'
+
+jobs:
+  publish_iphone_test:
+    name: Publish SDK 58 test update
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test core functions
+        run: npm test
+      - name: Configure SDK-compatible test runtime
+        run: |
+          npx expo install expo-updates
+          node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('app.json','utf8'));a.expo.runtimeVersion={policy:'sdkVersion'};a.expo.updates={...a.expo.updates,url:'https://u.expo.dev/fede2b5a-4593-4ccc-9b70-8d17e64524ac'};fs.writeFileSync('app.json',JSON.stringify(a,null,2)+'\n')"
+      - name: Validate iOS bundle before publishing
+        run: npx expo export --platform ios --output-dir dist-ios
+      - name: Publish iPhone test branch
+        run: npx --yes eas-cli@latest update --branch iphone-test --platform ios --environment preview --non-interactive --message "Dead County Alpha 0.1.0"
