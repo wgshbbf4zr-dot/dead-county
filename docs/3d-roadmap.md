@@ -3,7 +3,7 @@
 Target: full original 3D survival game with gameplay depth at least comparable to Project Zomboid. Preserve save v2, mobile touch controls and the existing county where possible. Free Expo Go is the initial target; device validation may reveal limits.
 
 ## Implementation order
-1. Real GPU 3D geometry, perspective, depth buffer, rotation/pitch/zoom, camera-relative input, local streaming, stable animated characters. This branch is an initial implementation, not device verified.
+1. Real GPU 3D geometry, perspective, depth buffer, free drag rotation/pitch/zoom, camera-relative input, local streaming, stable animated characters. This branch is an initial implementation, not device verified.
 2. Finish technical foundation (0.3–0.6): continuous collision, spatial indexing, resource budgets, world state and save durability, lighting, animation asset pipeline.
 3. Finish world and interaction (0.7–0.13): authored geography, varied interiors, complex floors/roof visibility, locks/windows/furniture, maps, equipment, nested storage, thousands of meaningful items, believable loot.
 4. Survival and combat (0.14–0.21): weapons, melee/ranged, detection, hordes, injuries, illness, medical treatments, nutrition, fatigue, sleep, temperature and clothing.
