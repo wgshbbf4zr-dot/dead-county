@@ -1,3 +1,11 @@
+# Alpha 0.2.3
+- Three graphics modes FAST, HD, ULTRA with distinct animation cadence; HD default. No device FPS claim.
+- Viewport matches actual screen aspect, camera-region cache and precomputed scenery coordinates, memoized actors.
+- More decorative interior objects, shelf details, rugs, tableware, directional gait and punch extension; nearby trees fade when occluding player.
+- Reuse unchanged zombie/loot arrays, avoid mutating previous snapshots, pick alternate shortest path around occupied tiles.
+- Save validation, serialized coalesced writes, save on app background; v1 format retained.
+- Ten additional regression tests. Expo workflow tests and exports before publishing.
+
 # Alpha 0.2.2
 - Clear all four house exits, including the spawn house; preserve version-1 saves.
 - Batch static terrain into colored paths in 5x5 chunks; cull chunks and scenery outside camera.
