@@ -7,7 +7,7 @@ const palette={grass:['#43523a','#4a593f','#536247'],field:['#82744f','#796b45',
 function batch(px,py,z,radius,detail){const ground={},texture={},objects=[];const add=(m,c,d)=>m[c]=(m[c]||'')+d+' ';for(let y=py-radius;y<=py+radius;y++)for(let x=px-radius;x<=px+radius;x++){const t=W.tile(x,y,z);if(t.kind==='void')continue;const [a,b]=pos(x,y),c=palette[t.kind]||palette.grass,k=W.key(x,y,z);add(ground,c[t.r%3],'M'+a+' '+(b-11.5)+'l23 11.5 -23 11.5 -23 -11.5Z');
 if(t.kind==='floor'&&detail){for(let n=-1;n<=1;n++)add(texture,'#6d5943','M'+(a-15+n*6)+' '+(b-3+n*3)+'l20 10');}
 if(t.kind==='field')add(texture,'#524d35','M'+(a-17)+' '+(b-2)+'l20 10m-13 -13l20 10');
-if(t.kind==='road'&&t.lane&&t.r%3!==0)add(texture,'#aaa68a','M'+(a-8)+' '+(b-4)+'l16 8');
+if(t.kind==='road'&&t.lane&&t.r%3!==0)add(texture,'#aaa68a','M'+(a-8)+' '+(b+(t.laneAxis==='y'?4:-4))+(t.laneAxis==='y'?'l16 -8':'l16 8'));
 if(t.kind==='grass'&&detail&&t.r%2===0)add(texture,'#718054','M'+(a-7)+' '+b+'l-2 -3m2 3l2 -4');
 if(t.furniture||['wall','door','window','stairs','tree'].includes(t.kind))objects.push({...t,a,b,k,depth:x+y});}
 objects.sort((a,b)=>a.depth-b.depth);return {ground,texture,objects};}

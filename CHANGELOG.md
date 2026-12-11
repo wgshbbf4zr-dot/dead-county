@@ -1,10 +1,10 @@
 # Alpha 0.13.0 — Phase 2 exploration milestone
 - Streamed deterministic 8192 x 8192 ground grid (67,108,864 possible tiles), 32-tile chunks, bounded cache, six district types, eight named settlements and twenty building types. Procedural, not a handcrafted Zomboid-scale map.
 - Ground floors, upper floors, selected basements, accessible roofs, stairs, doors and windows. Partitioned rooms, furniture and location-specific containers.
-- 190+ explicit catalog entries, three bag capacities, weight-limited container storage, partial looting, use consumables, persistent dropped items; tools and clothing do not yet have full gameplay effects.
-- Street/region/county map, named settlements, map panning, local minimap, waypoint, discovered districts.
+- 221 explicit catalog entries, three bag capacities, weight-limited container storage, partial looting, use consumables, persistent dropped items; tools and clothing do not yet have full gameplay effects.
+- Street/region/county map, named settlements, map panning, local minimap, waypoint bearing and distance, discovered districts.
 - Persistent sparse world changes and resident zombie populations. Migration from legacy v1 save.
-- Faster touch repeat, sprint, attack buffer, shove and 500ms zombie wind-up, larger thumb controls.
+- Eight-direction touch movement with collision-safe corner sliding, faster repeat, sprint, attack buffer, shove and 500ms zombie wind-up, larger thumb controls.
 - Original isometric rendering adapted to streamed map; HD/FAST/ULTRA retained.
 - Phase 2 remains incomplete against the Project Zomboid depth benchmark. No device performance or native touch tests yet.
 

@@ -34,7 +34,7 @@ function baseTile(x,y,z){if(!inBounds(x,y))return {kind:'void',x,y,z};const b=bu
  }
  if(z!==0)return {...t,kind:'void'};
  if(starter(x,y)){const k=legacy.key(x,y);if(legacy.exits.has(k))return {...t,kind:'path'};if(legacy.trees.has(k))return {...t,kind:'tree'};return {...t,kind:(x>=9&&x<=11||y>=8&&y<=10)?'road':'grass'};}
- const lx=mod(x,LOT),ly=mod(y,LOT);if(lx>=20&&lx<=23||ly>=20&&ly<=23)return {...t,kind:'road',lane:lx===21||ly===21};
+ const lx=mod(x,LOT),ly=mod(y,LOT);if(lx>=20&&lx<=23||ly>=20&&ly<=23)return {...t,kind:'road',lane:lx===21&&!(ly>=20&&ly<=23)||ly===21&&!(lx>=20&&lx<=23),laneAxis:lx===21?'y':'x'};
  const bs=buildings(Math.floor(x/LOT),Math.floor(y/LOT));if(bs.some(b=>!(b.x<20&&b.y<20&&b.x>=0&&b.y>=0)&&Math.abs(x-b.door)<=1&&y>=b.y+b.h&&y<=Math.max(b.y+b.h+2,Math.floor(y/LOT)*LOT+23)))return {...t,kind:'path'};
  // Protect a two-tile exit from every generated building even across chunk boundaries.
  if(bs.some(b=>Math.abs(x-b.door)<=1&&y>=b.y+b.h&&y<=b.y+b.h+2))return {...t,kind:'path'};

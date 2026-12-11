@@ -4,7 +4,7 @@ function cameraRegion(x,y,width,height,cell=48){const cx=Math.floor(x/cell)*cell
 function inRegion(x,y,r){return x>=r.minX&&x<=r.maxX&&y>=r.minY&&y<=r.maxY;}
 function quality(name){return name==='FAST'?{fine:false,frameMs:50}:name==='ULTRA'?{fine:true,frameMs:16}:{fine:true,frameMs:30};}
 function samePosition(a,b){return !!a&&!!b&&a.x===b.x&&a.y===b.y;}
-function screenPose(dir){return {side:dir==='nw'||dir==='sw'?-1:1,back:dir==='nw'||dir==='ne'};}
+function screenPose(dir){return {side:dir==='nw'||dir==='sw'||dir==='w'?-1:1,back:dir==='nw'||dir==='ne'||dir==='n'};}
 function walkPose(phase,moving,strike=0){return {swing:moving?Math.sin(phase*Math.PI*2)*4:0,bob:moving?Math.abs(Math.sin(phase*Math.PI*2))*1.6:0,punch:Math.sin(Math.PI*Math.max(0,Math.min(1,strike)))*9};}
 module.exports={viewport,cameraRegion,inRegion,quality,samePosition,screenPose,walkPose};
 

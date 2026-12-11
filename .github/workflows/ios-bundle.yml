@@ -1,0 +1,17 @@
+name: iOS JavaScript bundle validation
+on:
+  push:
+    branches: [phase-2, main]
+  workflow_dispatch:
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npx expo export --platform ios --output-dir dist-ios
+      - run: test -d dist-ios && find dist-ios -type f | head -20
