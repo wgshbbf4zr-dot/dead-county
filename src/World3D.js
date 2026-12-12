@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {View,Text,StyleSheet} from 'react-native';
 import {GLView} from 'expo-gl';
-const W=require('./county'),M=require('./math3d'),Mesh=require('./mesh3d'),V=require('./visual');
+const W=require('./county'),M=require('./math3d'),Mesh=require('./mesh3d'),V=require('./visual'),Life=require('./systems');
 function shader(gl,type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh)||'Shader error');return sh;}
 function createRenderer(gl){const vs=shader(gl,gl.VERTEX_SHADER,`attribute vec3 aPos; attribute vec3 aColor; uniform mat4 uMatrix; varying vec3 vColor; varying float vDepth; void main(){gl_Position=uMatrix*vec4(aPos,1.0); vDepth=gl_Position.w; vColor=aColor;}`),fs=shader(gl,gl.FRAGMENT_SHADER,`precision mediump float; varying vec3 vColor; varying float vDepth; uniform vec3 uLight; uniform vec3 uFog; void main(){float f=smoothstep(22.0,52.0,vDepth); gl_FragColor=vec4(mix(vColor*uLight,uFog,f),1.0);}`);
 const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'GL link error');gl.useProgram(p);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
