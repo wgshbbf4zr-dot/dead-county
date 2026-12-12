@@ -1,3 +1,6 @@
+# Alpha 0.14.0 — 3D iPhone preview
+Explicitly approved alpha preview of the 3D development build. Includes real 3D rendering, survival, crafting, character, vehicles and living-world prototypes. Not a complete game; 1.0 acceptance gate remains in force. Physical iPhone validation pending.
+
 # Unreleased integration fixes
 - Generators now consume the actual inventory object when placed, can be refuelled in place and retrieved after expiry; no duplication.
 - Sandbox population remains disabled across chunk travel. Vehicle/survivor corner collisions prevented.

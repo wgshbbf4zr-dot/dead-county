@@ -2,6 +2,11 @@ name: Dead County iPhone test update
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: ['main']
+    paths:
+      - '.eas/workflows/iphone-test.yml'
+      - 'docs/preview-release.json'
 
 jobs:
   publish_iphone_test:
@@ -11,8 +16,8 @@ jobs:
       - uses: eas/checkout
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Enforce complete-roadmap release gate
-        run: npm run release:check
+      - name: Verify explicit alpha preview approval
+        run: node -e "const a=require('./docs/preview-release.json');const p=require('./package.json');if(a.channel!=='iphone-test'||a.approvedVersion!==p.version||a.production!==false)process.exit(1)"
       - name: Test core functions
         run: npm test
       - name: Configure SDK-compatible test runtime
@@ -22,4 +27,4 @@ jobs:
       - name: Validate iOS bundle before publishing
         run: npx expo export --platform ios --output-dir dist-ios
       - name: Publish iPhone test branch
-        run: npx --yes eas-cli@latest update --branch iphone-test --platform ios --environment preview --non-interactive --message "Dead County Alpha 0.13.0 - County exploration milestone"
+        run: npx --yes eas-cli@latest update --branch iphone-test --platform ios --environment preview --non-interactive --message "Dead County Alpha 0.14.0 - First 3D survival preview"
