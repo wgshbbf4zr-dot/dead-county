@@ -19,3 +19,6 @@ Native Expo GLView uses triangle meshes, perspective matrices, a depth buffer, b
 
 ## Current survival implementation
 First integrated versions of professions, traits, XP, body wounds, equipment, tool combat, sleep, weather, recipes, campfires, construction and farming are implemented in systems.js and LifePanel. These are partial milestones, not verified roadmap acceptance. Outstanding: advanced medical simulation, NPCs, vehicles, livestock, utilities, audio, multiplayer, large content expansion, advanced 3D assets, physical iOS testing and long-run balancing.
+
+## Living world prototype
+worldlife.js adds persistent vehicle/cargo, local survivor barter, utility outages and generator fuel, sandbox options and periodic events. Models and UI are integrated, but vehicle physics, NPC autonomy, faction behavior, utility networks, multiplayer and advanced content are still incomplete.

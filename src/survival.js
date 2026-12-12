@@ -1,6 +1,6 @@
 const W=require('./county'),I=require('./items'),V=require('./visual'),old=require('./engine');
 const dirs=[[1,0],[-1,0],[0,1],[0,-1]],clamp=v=>Math.max(0,Math.min(100,v)),dist=(a,b)=>a.z!==b.z?Infinity:Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-const tileAt=p=>W.tile(p.x,p.y,p.z),walk=(p,s)=>W.walkable(tileAt(p),s.changes);
+const tileAt=p=>W.tile(p.x,p.y,p.z),walk=(p,s)=>!s.life?.structures?.[W.key(p.x,p.y,p.z)]&&W.walkable(tileAt(p),s.changes);
 function spawnChunk(id){const [cx,cy]=id.split(',').map(Number);if(cx===0&&cy===0)return [];const out=[];for(let i=0;i<3;i++){const x=cx*W.CHUNK+W.hash(cx,cy,30+i)%W.CHUNK,y=cy*W.CHUNK+W.hash(cx,cy,50+i)%W.CHUNK;if(W.walkable(W.tile(x,y,0))&&!out.some(z=>z.x===x&&z.y===y))out.push({id:id+':'+i,x,y,z:0,hp:2});}return out;}
 function population(s){const ids=W.nearbyChunks(s.player),active=ids.join('|');if(s.active===active)return s;const resident={...s.resident},spawned={...s.spawned};for(const z of s.zombies){const k=W.ck(z.x,z.y);resident[k]=[...(resident[k]||[]),z];}const zombies=[];for(const k of ids){if(!spawned[k]){spawned[k]=true;resident[k]=[...(resident[k]||[]),...spawnChunk(k)];}zombies.push(...(resident[k]||[]));delete resident[k];}return {...s,active,resident,spawned,zombies};}
 function discover(s){const id=Math.floor(s.player.x/W.LOT)+','+Math.floor(s.player.y/W.LOT);return s.discovered[id]?s:{...s,discovered:{...s.discovered,[id]:true}};}

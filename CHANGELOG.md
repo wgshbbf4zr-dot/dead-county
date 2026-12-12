@@ -1,3 +1,9 @@
+# Unreleased 3D living world
+- Persistent procedural vehicles with driving, fuel, repair and weight-limited cargo; vehicle meshes.
+- Nearby survivor traders with limited stock and trust; local character meshes.
+- Power and water outages, generators, bottle filling, sandbox difficulty and population settings, periodic world events.
+- First functional versions only; no full vehicle physics, autonomous NPCs, final balance or native device test.
+
 # Unreleased 3D survival systems
 - Character professions, balanced traits, skill XP and progression; body-part wounds, bleeding, bandaging, infection and temperature; sleep and stress.
 - Seven usable melee tools, equipment slots, wear and repair; 12 recipes, barricades, campfires, cooking, foraging, four crop types, weather and seasons.
