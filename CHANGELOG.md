@@ -1,3 +1,9 @@
+# Unreleased 3D survival systems
+- Character professions, balanced traits, skill XP and progression; body-part wounds, bleeding, bandaging, infection and temperature; sleep and stress.
+- Seven usable melee tools, equipment slots, wear and repair; 12 recipes, barricades, campfires, cooking, foraging, four crop types, weather and seasons.
+- LIFE panel exposes actions, 3D meshes for built barricades and planted crops, animated campfire geometry. Existing saves upgraded additively.
+- Prototype systems, not final balance or Project Zomboid parity. No new Expo publication.
+
 # 3D development branch (unreleased)
 - Actual perspective-projected 3D meshes, GL depth test, camera orbit/pitch/zoom, camera-relative input, procedural characters and streamed static mesh buffers.
 - Expo GL SDK-compatible native dependency, no gameplay SVG fallback.

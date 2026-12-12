@@ -16,3 +16,6 @@ Target: full original 3D survival game with gameplay depth at least comparable t
 
 ## Graphics implementation notes
 Native Expo GLView uses triangle meshes, perspective matrices, a depth buffer, batched static geometry and dynamic character meshes. Current models are low-poly procedural geometry, not finished assets; upper levels are displayed as a selected cutaway layer. Full building exteriors, shadow maps, textures, rigged models, continuous movement and collision physics remain outstanding. Shader and native GL behavior must be verified on device. No 2.5D fallback in the new gameplay view; SVG remains only for maps.
+
+## Current survival implementation
+First integrated versions of professions, traits, XP, body wounds, equipment, tool combat, sleep, weather, recipes, campfires, construction and farming are implemented in systems.js and LifePanel. These are partial milestones, not verified roadmap acceptance. Outstanding: advanced medical simulation, NPCs, vehicles, livestock, utilities, audio, multiplayer, large content expansion, advanced 3D assets, physical iOS testing and long-run balancing.

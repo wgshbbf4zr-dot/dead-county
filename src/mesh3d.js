@@ -28,7 +28,10 @@ if(t.kind==='field'&&detail)for(const d of [-.25,.25])box(out,a+d,base+.006,b,.0
 if(t.kind==='grass'&&detail&&t.r%5===0)cone(out,a+.2,base,b-.2,.09,.17,'#6d814d',4);
 const cut=!!inside&&t.building===inside;
 buildingTile(out,t,a,base,b,state,cut,detail);
-}return new Float32Array(out);}
+}
+for(const [k,b] of Object.entries(state.life?.structures||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;for(let i=0;i<4;i++)box(out,x-ox,base+.17+i*.27,y-oy,.93,.21,.19,'#9b7955');for(const dx of [-.38,.38])box(out,x-ox+dx,base,y-oy,.12,1.35,.20,'#67533d');}
+for(const [k,f] of Object.entries(state.life?.farms||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;ground(out,x-ox,base+.01,y-oy,'#654c35',.86);for(const dx of [-.22,.22])for(const dy of [-.22,.22])cone(out,x-ox+dx,base+.02,y-oy+dy,.11,.14+Math.min(.4,f.growth/250),'#648148',5,.1);}
+return new Float32Array(out);}
 function actor(out,a,x,y,z,phase=0,walking=false,strike=0,detail=true){const yaw=M.facingAngle[a.dir]||0,c=Math.cos(yaw),s=Math.sin(yaw),at=(dx,dz)=>[x+dx*c+dz*s,z-dx*s+dz*c],part=(dx,dy,dz,w,h,d,col)=>{const [px,pz]=at(dx,dz);box(out,px,y+dy,pz,w,h,d,col,yaw);};const zombie=!!a.zombie,skin=zombie?'#8f9b79':'#cfab89',shirt=zombie?['#796151','#696e60','#665653','#65707b'][a.variant||0]:'#516e7b',step=walking?Math.sin(phase*Math.PI*2)*.22:0,bob=walking?Math.abs(step)*.18:0;
 for(const side of [-1,1]){part(side*.105,.05,step*side,.17,.52,.18,'#333b3d');part(side*.105,.02,step*side+.07,.18,.12,.27,'#222826');part(side*.24,.62+bob,side===1&&strike?strike*.35:zombie?.16:-step*side*.7,.13,.43,.15,shirt);part(side*.24,.54+bob,side===1&&strike?strike*.35:zombie?.16:-step*side*.7,.13,.13,.14,skin);}
 part(0,.57+bob,0,.37,.53,.25,shirt);part(0,1.10+bob,0,.13,.11,.14,skin);part(0,1.20+bob,0,.25,.28,.24,skin);part(0,1.44+bob,-.015,.26,.08,.24,zombie?'#596153':'#3e322a');if(!zombie)part(0,.65+bob,-.19,.33,.41,.19,'#555942');if(detail){part(-.055,1.34+bob,.123,.035,.025,.02,'#252d29');part(.055,1.34+bob,.123,.035,.025,.02,'#252d29');}
