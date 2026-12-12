@@ -1,0 +1,5 @@
+# 3D development status — not a finished release
+
+Implemented prototypes: GPU perspective 3D, streaming county, inventory/storage, maps, interactions, touch controls, melee combat and tool wear, health/body wounds, profession/traits/XP, equipment, sleep, weather/temperature, recipes, barricades, crops, campfires, vehicles and cargo, barter, generator and water outages, local events, sandbox options.
+
+Still incomplete: final 3D art and animation, real continuous character and vehicle physics, complete building geometry, deep weapons and medical systems, food spoilage, hunting/fishing/livestock, advanced crafting/production, autonomous NPCs and factions, world fire/decay, larger authored content and meaningful item catalog, sound/music, multiplayer/modding feasibility, native iPhone profiling and long-term balance. Roadmap release gate remains pending. No new Expo update from full-3d.

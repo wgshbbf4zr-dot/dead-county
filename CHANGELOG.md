@@ -1,3 +1,8 @@
+# Unreleased integration fixes
+- Generators now consume the actual inventory object when placed, can be refuelled in place and retrieved after expiry; no duplication.
+- Sandbox population remains disabled across chunk travel. Vehicle/survivor corner collisions prevented.
+- Added multi-day integrated survival and save/load regression test.
+
 # Unreleased 3D living world
 - Persistent procedural vehicles with driving, fuel, repair and weight-limited cargo; vehicle meshes.
 - Nearby survivor traders with limited stock and trust; local character meshes.
