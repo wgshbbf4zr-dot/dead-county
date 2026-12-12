@@ -39,7 +39,7 @@ part(0,.57+bob,0,.37,.53,.25,shirt);part(0,1.10+bob,0,.13,.11,.14,skin);part(0,1
 module.exports={rgb,tri,quad,box,cone,ground,regionMesh,actor};
 
 // Thin 3D bounding edges, with an elevated marker; no full-screen overlay or baked highlight.
-function highlight(out,t,ox,oy,time=0){const F=require('./focus'),b=F.bounds(t),x=t.x-ox,y=t.z*3+.025,z=t.y-oy,w=b.width/2+.035,d=b.depth/2+.035,h=b.height+.06,c=t.kind==='search'?'#ffda67':'#75e4ef',th=.035;
+function highlight(out,t,ox,oy,time=0){const F=require('./focus'),b=F.bounds(t),x=t.x-ox,y=t.z*3+.025,z=t.y-oy,w=b.width/2+.035,d=b.depth/2+.035,h=b.height+.06,c=t.kind==='search'?(t.hasItems===false?'#aaa9a1':'#ffda67'):'#75e4ef',th=.035;
 for(const dx of [-w,w])for(const dz of [-d,d])box(out,x+dx,y,z+dz,th,h,th,c);
 for(const yy of [y,y+h]){for(const dz of [-d,d])box(out,x,yy,z+dz,w*2+th,th,th,c);for(const dx of [-w,w])box(out,x+dx,yy,z,th,th,d*2+th,c);}
 const bob=.05*Math.sin(time/180);cone(out,x,y+h+.13+bob,z,.12,.17,c,4,0);}

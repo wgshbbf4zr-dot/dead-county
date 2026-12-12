@@ -1,0 +1,6 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),T=require('../src/touch'),F=require('../src/focus'),E=require('../src/worldlife');
+test('touch settings are clamped and default accessible',()=>{a.deepEqual(T.settings({sensitivity:9,invertY:true}),{sensitivity:2,invertY:true,showHints:true,floating:true});a.equal(T.settings({sensitivity:.1}).sensitivity,.5)});
+test('tap and drag are distinguished even when finger returns to origin',()=>{let g=T.gesture(5,5,0);a.ok(T.tap(T.advance(g,8,7),100));g=T.advance(g,30,5);g=T.advance(g,5,5);a.equal(T.tap(g,200),false);a.equal(T.tap(T.gesture(0,0,0),400),false)});
+test('floating stick has bounded visual range',()=>{a.deepEqual(T.stick(0,0),[0,0]);a.ok(Math.abs(Math.hypot(...T.stick(300,400))-43)<1e-8)});
+test('tap selects nearest on-screen candidate not hidden or out of range',()=>{const p=[{x:10,y:10,visible:false,id:'hidden'},{x:20,y:10,visible:true,id:'a',depth:5},{x:30,y:10,visible:true,id:'b',depth:4}];a.equal(T.pick(p,13,10).id,'a');a.equal(T.pick(p,500,500),null)});
+test('manual object selection keeps exact reachable target',()=>{let s=E.fresh();s={...s,player:{...s.player,x:4,y:4}};const c=F.candidates(s).search;a.ok(c.length);const t=F.targets(s,c[0].id).search;a.equal(t.id,c[0].id);a.ok(F.matches(s,t));s={...s,player:{...s.player,x:10,y:10}};a.equal(F.matches(s,t),false)});

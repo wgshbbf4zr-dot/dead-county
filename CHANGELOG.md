@@ -1,3 +1,8 @@
+# Alpha 0.14.2 — unreleased iOS touch design
+- Floating left-side movement area; direct right-side swipe camera, tap nearby projected objects to select, independent touch IDs.
+- Camera sensitivity/invert Y/hints settings persisted; hidden unavailable search and vehicle combat buttons; 44pt main controls; gray empty-container highlight.
+- Based on Apple Game controls HIG and WWDC26 Make your game great with touch. Native multitouch, occlusion-aware picking and full accessibility audit remain unverified. No new Expo preview approval.
+
 # Alpha 0.14.1 — unreleased touch and interaction update
 - Dedicated right-thumb camera drag pad, simultaneous left-thumb movement remapped to the rendered camera angle, no movement reset during orbit; camera preferences saved on release.
 - 60 Hz target cadence in HD/ULTRA, 30 Hz FAST; independent frame pacing and actor interpolation, less frequent static terrain rebuilds and cached GPU geometry for stationary props.
