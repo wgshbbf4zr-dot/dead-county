@@ -37,3 +37,10 @@ for(const side of [-1,1]){part(side*.105,.05,step*side,.17,.52,.18,'#333b3d');pa
 part(0,.57+bob,0,.37,.53,.25,shirt);part(0,1.10+bob,0,.13,.11,.14,skin);part(0,1.20+bob,0,.25,.28,.24,skin);part(0,1.44+bob,-.015,.26,.08,.24,zombie?'#596153':'#3e322a');if(!zombie)part(0,.65+bob,-.19,.33,.41,.19,'#555942');if(detail){part(-.055,1.34+bob,.123,.035,.025,.02,'#252d29');part(.055,1.34+bob,.123,.035,.025,.02,'#252d29');}
 }
 module.exports={rgb,tri,quad,box,cone,ground,regionMesh,actor};
+
+// Thin 3D bounding edges, with an elevated marker; no full-screen overlay or baked highlight.
+function highlight(out,t,ox,oy,time=0){const F=require('./focus'),b=F.bounds(t),x=t.x-ox,y=t.z*3+.025,z=t.y-oy,w=b.width/2+.035,d=b.depth/2+.035,h=b.height+.06,c=t.kind==='search'?'#ffda67':'#75e4ef',th=.035;
+for(const dx of [-w,w])for(const dz of [-d,d])box(out,x+dx,y,z+dz,th,h,th,c);
+for(const yy of [y,y+h]){for(const dz of [-d,d])box(out,x,yy,z+dz,w*2+th,th,th,c);for(const dx of [-w,w])box(out,x+dx,yy,z,th,th,d*2+th,c);}
+const bob=.05*Math.sin(time/180);cone(out,x,y+h+.13+bob,z,.12,.17,c,4,0);}
+module.exports={...module.exports,highlight};

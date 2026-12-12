@@ -1,3 +1,9 @@
+# Alpha 0.14.1 — unreleased touch and interaction update
+- Dedicated right-thumb camera drag pad, simultaneous left-thumb movement remapped to the rendered camera angle, no movement reset during orbit; camera preferences saved on release.
+- 60 Hz target cadence in HD/ULTRA, 30 Hz FAST; independent frame pacing and actor interpolation, less frequent static terrain rebuilds and cached GPU geometry for stationary props.
+- Gold 3D search highlight and cyan opening highlight; action labels identify exact target; search inventory opens selected container and open/close executes directly. Disabled search if nothing reachable.
+- Eight new automated tests. Actual iPhone frame rate and multitouch behavior require physical-device validation. Preview approval remains version 0.14.0 until explicitly authorized.
+
 # Alpha 0.14.0 — 3D iPhone preview
 Explicitly approved alpha preview of the 3D development build. Includes real 3D rendering, survival, crafting, character, vehicles and living-world prototypes. Not a complete game; 1.0 acceptance gate remains in force. Physical iPhone validation pending.
 
