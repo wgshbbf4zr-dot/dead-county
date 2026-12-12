@@ -1,3 +1,9 @@
+# Alpha 0.14.5 — unreleased refined 3D models
+- Original rounded low-poly human meshes, articulated elbow/knee segments, shaped heads, clothing, footwear and facial details; equipped clothing and carried bags visible, generic held weapon representation; zombie variants.
+- Three differentiated vehicle silhouettes with polygonal tires, rims, angled glazing, bumpers, lamps and details. More recognizable furniture and organic tree crowns, door panels, wall trim.
+- Distance-based geometry detail for characters, terrain props and stationary objects; FAST retains simplified character meshes. Shared triangle colors calculated once per triangle. No external assets or dependencies.
+- Procedural assets, not photorealistic; no native iPhone FPS or visual validation yet. No new Expo preview approval.
+
 # Alpha 0.14.4 — unreleased compact HUD and improved minimap
 - Circular clipped minimap with clearer roads, walls, player heading arrow, north marker, offscreen waypoint arrow, distance, current floor and nearby vehicle/survivor markers. Three zoom ranges and north-up/camera-up saved preferences. Terrain paths batched and cached around four-tile anchors.
 - Smaller HUD and visual icons, transparent game overlays, retained 44pt minimum interactive icon area and full-screen world. No new preview approval. Device visual and touch validation pending.
