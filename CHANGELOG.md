@@ -1,3 +1,7 @@
+# Alpha 0.14.4 — unreleased compact HUD and improved minimap
+- Circular clipped minimap with clearer roads, walls, player heading arrow, north marker, offscreen waypoint arrow, distance, current floor and nearby vehicle/survivor markers. Three zoom ranges and north-up/camera-up saved preferences. Terrain paths batched and cached around four-tile anchors.
+- Smaller HUD and visual icons, transparent game overlays, retained 44pt minimum interactive icon area and full-screen world. No new preview approval. Device visual and touch validation pending.
+
 # Alpha 0.14.3 — unreleased fullscreen gameplay
 - Edge-to-edge landscape 3D viewport; removed surrounding padding, frame and separate header/HUD rows. Header, status indicators, minimap, settings, zoom, messages and actions now overlay the world.
 - Safe-area aware interactive controls and menus, compact layout on smaller displays, status bar hidden; left/right touch surfaces and projected target coordinates span the entire viewport.
