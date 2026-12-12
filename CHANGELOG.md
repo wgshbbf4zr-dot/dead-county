@@ -1,3 +1,8 @@
+# Alpha 0.14.3 — unreleased fullscreen gameplay
+- Edge-to-edge landscape 3D viewport; removed surrounding padding, frame and separate header/HUD rows. Header, status indicators, minimap, settings, zoom, messages and actions now overlay the world.
+- Safe-area aware interactive controls and menus, compact layout on smaller displays, status bar hidden; left/right touch surfaces and projected target coordinates span the entire viewport.
+- Five layout tests added. Native iPhone safe-area and Expo host behavior still require device verification. No new preview approval.
+
 # Alpha 0.14.2 — approved iOS touch preview
 - Floating left-side movement area; direct right-side swipe camera, tap nearby projected objects to select, independent touch IDs.
 - Camera sensitivity/invert Y/hints settings persisted; hidden unavailable search and vehicle combat buttons; 44pt main controls; gray empty-container highlight.
