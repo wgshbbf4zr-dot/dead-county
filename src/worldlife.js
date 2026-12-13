@@ -39,7 +39,7 @@ case 'settings':{if(s.tick!==0||!['easy','normal','hard'].includes(a.difficulty)
 case 'tick':{let n=E.act(s,a);if(w.settings.population==='none'&&n.zombies.length)n={...n,zombies:[],resident:{}};if(p.hp>n.player.hp&&w.settings.difficulty==='easy')n={...n,player:{...n.player,hp:clamp(n.player.hp+(p.hp-n.player.hp)*.35)}};if(p.hp>n.player.hp&&w.settings.difficulty==='hard')n={...n,player:{...n.player,hp:clamp(n.player.hp-(p.hp-n.player.hp)*.25)}};n={...n,dead:n.player.hp<=0};return eventTick(n);}
 case 'stairs':case 'sleep':case 'build':case 'plant':if(v)return {...s,log:'Exit the vehicle first.'};return E.act(s,a);
 case 'dodge':if(v)return s;return Combat.dodge(s,a,act);
-case 'attack':case 'shove':case 'reload':case 'targetNext':case 'stealth':if(v)return s;return E.act(s,a);
+case 'attack':case 'shove':case 'reload':case 'targetNext':case 'targetSelect':case 'stealth':if(v)return s;return E.act(s,a);
 case 'takeAvailable':return require('./inventoryUi').transfer(s,a,E.act,E.listContainers);
 default:return E.act(s,a);}}
 module.exports={...E,act,fresh,migrate,hydrateWorld:hydrate,discover,chunkObjects,nearbyVehicles,nearbyPeople,currentVehicle,vehicleTypes,traders,utility};

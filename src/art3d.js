@@ -16,3 +16,7 @@ else if(t.kind==='grass'||t.kind==='field'){if(d.r%3===0){for(let i=0;i<3;i++){c
 }
 function groundLine(out,tri,x,y,z,c,w,d){const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],e=[x+w/2,y,z+d/2],f=[x-w/2,y,z+d/2];tri(out,a,b,e,c);tri(out,a,e,f,c);}
 module.exports={palette,hash,unit,details,atmosphere,shadow,decorate,BRIGHTNESS,brightness};
+
+// Nearest active campfire contributes localized warm fill; no shadow-map cost.
+function fireLight(s,ox,oy){const p=s.player;let best=null,distance=9;for(const [k,f] of Object.entries(s.life?.fires||{})){if(f.until<=s.tick)continue;const [x,y,z]=k.split(',').map(Number),d=Math.hypot(x-p.x,y-p.y);if(z===p.z&&d<distance){distance=d;best=[x-ox,y-oy,.30];}}return best||[0,0,0];}
+module.exports={...module.exports,fireLight};
