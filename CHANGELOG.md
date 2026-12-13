@@ -1,3 +1,6 @@
+# Alpha 0.14.7 — lighting visibility hotfix (unreleased)
+- Higher minimum ambient lighting, reduced storm/night darkening and gamma lift. Fog begins at least ten tiles from the player, rather than the camera. Near-player fill preserves silhouettes. Four persisted brightness presets. Bounded procedural grain arithmetic avoids large intermediate values on mobile GPUs. Native shader and device visibility still require verification. No new Expo preview approval.
+
 # Alpha 0.14.6 — worn survival visual overhaul
 - Original Project Zomboid-inspired muted colors, world-space material grain, weather-dependent fog and wet-weather darkening, warm indoor color grading, contact-shadow geometry, road cracks, floor seams, grass and small debris.
 - Asymmetric zombie gait, muted clothing and vehicle wear. Existing true 3D camera, compact HUD and improved minimap retained. FAST skips detailed grain and nearby decorative geometry.

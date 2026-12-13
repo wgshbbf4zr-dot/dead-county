@@ -5,7 +5,9 @@ function hash(x,y,n=0){let a=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.im
 function unit(x,y,n){return hash(x,y,n)/4294967295;}
 function details(t){const u=unit(t.x,t.y,11),v=unit(t.x,t.y,12),r=hash(t.x,t.y,13);return {u,v,r,wear:r%4===0,clutter:r%23===0};}
 const clamp=v=>Math.max(0,Math.min(1,v));
-function atmosphere(tick,kind='Clear',inside=false){const d=V.daylight(tick),cloud=({Cloudy:.88,Rain:.73,Storm:.64,Fog:.81,Snow:.89}[kind]||1),b=Math.max(.31,1-d.darkness*1.35)*cloud,heat=inside?.045:d.warmth;return {light:[clamp(b+heat),clamp(b+(inside?.012:0)),clamp(b+(inside?-.035:.025))],fog:[.27*b,.30*b,.28*b],fogNear:kind==='Fog'?8:kind==='Storm'?12:kind==='Rain'?16:24,fogFar:kind==='Fog'?25:kind==='Storm'?34:kind==='Rain'?40:58,wet:['Rain','Storm'].includes(kind)?1:0};}
+const BRIGHTNESS=[0.85,1,1.25,1.5];
+function brightness(v){return BRIGHTNESS.includes(v)?v:1;}
+function atmosphere(tick,kind='Clear',inside=false,setting=1){const d=V.daylight(tick),cloud=({Cloudy:.94,Rain:.87,Storm:.80,Fog:.90,Snow:.94}[kind]||1),b=Math.max(.56,1-d.darkness*.78)*cloud,heat=inside?.045:d.warmth,gain=brightness(setting);const light=[b+heat,b+(inside?.025:0),b+(inside?-.015:.025)].map(v=>clamp(Math.max(.50,v)*gain));return {light,fog:[.25,.28,.26].map(v=>Math.max(.15,v*b*gain)),fogNear:kind==='Fog'?10:kind==='Storm'?14:kind==='Rain'?18:26,fogFar:kind==='Fog'?29:kind==='Storm'?38:kind==='Rain'?44:58,wet:['Rain','Storm'].includes(kind)?1:0,ambient:.14,gain};}
 function shadow(out,tri,x,y,z,rx,rz){const n=12,col='#323831';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;tri(out,[x,y,z],[x+Math.cos(a)*rx,y,z+Math.sin(a)*rz],[x+Math.cos(b)*rx,y,z+Math.sin(b)*rz],col);}}
 function decorate(out,t,x,y,z,{tri,ground,box,cone}){const d=details(t),a=x+(d.u-.5)*.64,b=z+(d.v-.5)*.64;
 if(t.kind==='road'||t.kind==='path'){if(d.wear){const c=t.kind==='road'?'#3e413f':'#736b58';tri(out,[a-.18,y+.012,b-.13],[a+.16,y+.012,b+.08],[a+.11,y+.012,b+.13],c);if(d.r%3===0)tri(out,[a+.09,y+.012,b+.08],[a+.25,y+.012,b-.17],[a+.14,y+.012,b+.12],c);}if(d.clutter)ground(out,a,y+.014,b,'#9b917b',.075);}
@@ -13,4 +15,4 @@ else if(t.kind==='floor'){const c=t.type==='hospital'||t.type==='clinic'?'#777c7
 else if(t.kind==='grass'||t.kind==='field'){if(d.r%3===0){for(let i=0;i<3;i++){const xx=a+i*.06;tri(out,[xx-.028,y+.009,b],[xx+.04,y+.009,b],[xx+.03,y+.12+(i%2)*.05,b+.035],i%2?'#697353':'#59674a');}}if(d.clutter)ground(out,a,y+.01,b,'#797563',.12);}
 }
 function groundLine(out,tri,x,y,z,c,w,d){const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],e=[x+w/2,y,z+d/2],f=[x-w/2,y,z+d/2];tri(out,a,b,e,c);tri(out,a,e,f,c);}
-module.exports={palette,hash,unit,details,atmosphere,shadow,decorate};
+module.exports={palette,hash,unit,details,atmosphere,shadow,decorate,BRIGHTNESS,brightness};
