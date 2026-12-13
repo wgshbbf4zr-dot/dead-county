@@ -1,0 +1,3 @@
+// Bounded reusable local tile geometry. The world origin is deliberately not cached.
+function create(limit=2200000,maxEntries=3600){const entries=new Map();let total=0,hits=0,misses=0;function get(key,make){if(entries.has(key)){const v=entries.get(key);entries.delete(key);entries.set(key,v);hits++;return v;}misses++;const v=make();if(v.length<=limit){while(entries.size&&(total+v.length>limit||entries.size>=maxEntries)){const k=entries.keys().next().value;total-=entries.get(k).length;entries.delete(k);}entries.set(key,v);total+=v.length;}return v;}return {get,stats:()=>({entries:entries.size,total,hits,misses})};}
+module.exports={create};

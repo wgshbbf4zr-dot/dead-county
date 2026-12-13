@@ -25,15 +25,16 @@ function buildingTile(out,t,x,y,z,state,cut,detail){const k=W.key(t.x,t.y,t.z),o
  else if(f)box(out,x,y,z,.70,.58,.65,'#aa8c59');
  if(t.container&&(!state.containers[t.container]||Object.keys(state.containers[t.container]).length))box(out,x,y+(f==='fridge'||f==='wardrobe'||f==='locker'?1.9:f==='shelf'||f==='bookshelf'?1.65:1.05),z,.09,.09,.09,'#f1cc7d');
 }
-function regionMesh(state,ox,oy,radius,detail=true){const out=[],p=state.player,level=p.z,base=level*3;const inside=W.tile(p.x,p.y,level).building;
-for(let y=oy-radius;y<=oy+radius;y++)for(let x=ox-radius;x<=ox+radius;x++){const t=W.tile(x,y,level),a=x-ox,b=y-oy;if(t.kind==='void')continue;ground(out,a,base,b,(colors[t.kind]||colors.grass)[t.r%3]);if(t.kind==='road'&&t.lane&&t.r%3!==0){if(t.laneAxis==='y')box(out,a,base+.008,b,.045,.009,.56,'#b7b28d');else box(out,a,base+.008,b,.56,.009,.045,'#b7b28d');}
+const terrainCache=require('./tileCache').create();
+function localTileMesh(t,state,cut,detail,localDetail){const out=[],a=0,b=0,base=t.z*3;
+ground(out,a,base,b,(colors[t.kind]||colors.grass)[t.r%3]);
+if(t.kind==='road'&&t.lane&&t.r%3!==0){if(t.laneAxis==='y')box(out,a,base+.008,b,.045,.009,.56,'#b7b28d');else box(out,a,base+.008,b,.56,.009,.045,'#b7b28d');}
 if(t.kind==='field'&&detail)for(const d of [-.25,.25])box(out,a+d,base+.006,b,.045,.01,.82,'#554c36');
 if(t.kind==='grass'&&detail&&t.r%5===0)cone(out,a+.2,base,b-.2,.09,.17,'#6d814d',4);
-const localDetail=detail&&Math.max(Math.abs(a),Math.abs(b))<=12;
 if(localDetail){Art.decorate(out,t,a,base,b,{tri,ground,box,cone});if(t.kind==='tree'||t.furniture)Art.shadow(out,tri,a+.09,base+.007,b+.08,t.kind==='tree'?.47:.43,t.kind==='tree'?.39:.35);}
-const cut=!!inside&&t.building===inside;
-buildingTile(out,t,a,base,b,state,cut,localDetail);
-}
+buildingTile(out,t,a,base,b,state,cut,localDetail);return new Float32Array(out);}
+function regionMesh(state,ox,oy,radius,detail=true){const out=[],p=state.player,level=p.z,base=level*3;const inside=W.tile(p.x,p.y,level).building;
+for(let y=oy-radius;y<=oy+radius;y++)for(let x=ox-radius;x<=ox+radius;x++){const t=W.tile(x,y,level),a=x-ox,b=y-oy;if(t.kind==='void')continue;const localDetail=detail&&Math.max(Math.abs(a),Math.abs(b))<=12,cut=!!inside&&t.building===inside,k=W.key(t.x,t.y,t.z),stocked=!!t.container&&(!state.containers[t.container]||Object.keys(state.containers[t.container]).length>0),cacheKey=[k,cut,detail,localDetail,state.changes[k]==='open',stocked].join('|'),v=terrainCache.get(cacheKey,()=>localTileMesh(t,state,cut,detail,localDetail));for(let i=0;i<v.length;i+=6)out.push(v[i]+a,v[i+1],v[i+2]+b,v[i+3],v[i+4],v[i+5]);}
 for(const [k,b] of Object.entries(state.life?.structures||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;for(let i=0;i<4;i++)box(out,x-ox,base+.17+i*.27,y-oy,.93,.21,.19,'#9b7955');for(const dx of [-.38,.38])box(out,x-ox+dx,base,y-oy,.12,1.35,.20,'#67533d');}
 for(const [k,f] of Object.entries(state.life?.farms||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;ground(out,x-ox,base+.01,y-oy,'#654c35',.86);for(const dx of [-.22,.22])for(const dy of [-.22,.22])cone(out,x-ox+dx,base+.02,y-oy+dy,.11,.14+Math.min(.4,f.growth/250),'#648148',5,.1);}
 return new Float32Array(out);}
@@ -53,3 +54,5 @@ const bob=.05*Math.sin(time/180);cone(out,x,y+h+.13+bob,z,.12,.17,c,4,0);}
 module.exports={...module.exports,highlight,contactShadow:(out,x,y,z,rx=.22,rz=.14)=>Art.shadow(out,tri,x,y+.018,z,rx,rz)};
 
 function targetRing(out,x,y,z){for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;const p=(r,t)=>[x+Math.cos(t)*r,y+.026,z+Math.sin(t)*r];quad(out,p(.34,a),p(.40,a),p(.40,b),p(.34,b),'#d9b174',1);}}module.exports={...module.exports,targetRing};
+
+module.exports={...module.exports,terrainCacheStats:terrainCache.stats};

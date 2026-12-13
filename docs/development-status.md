@@ -7,3 +7,5 @@ Still incomplete: final 3D art and animation, real continuous character and vehi
 0.14.1: dedicated right-thumb camera, camera-relative held movement, target-specific 3D highlights, direct opening interaction and render buffer caching. Native device testing pending.
 
 0.15.0: ranged gameplay, ammunition, sight/hearing pursuit, variants, stealth/dodge, target cycling, bounded path cache and detail budgets. Native iPhone verification and remaining roadmap systems remain pending.
+
+0.15.0 additional pass: bounded local terrain cache, actor yaw interpolation, contextual vehicle/trader interaction and gear/inventory reload. Full continuous collision and native performance profiling remain outstanding.

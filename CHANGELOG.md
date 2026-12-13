@@ -1,7 +1,7 @@
 # Alpha 0.15.0 — gameplay overhaul (development)
 - Fictional ranged weapons, ammunition, reload, durability, target cycling and visible-range selection. Two extra melee weapons. Rare combat loot with existing base loot rolls retained. New combat state is additive to v2 saves.
 - Walker/runner/brute behavior, wall-aware sight, sound alerts and last-known-position pursuit, bounded shared navigation cache, stealth and stamina-cost dodge. Existing melee, health, crafting, vehicles and inventory remain integrated.
-- Target rings, weapon silhouettes, shot effect, variant motion and capped detailed actor meshes. Inherits improved lighting, menu and inventory. Still requires native performance/visual acceptance and full roadmap completion.
+- Target rings, weapon silhouettes, shot effect, variant motion, interpolated actor turning and capped detailed actor meshes. Bounded static tile geometry cache reuses overlapping terrain; contextual enter-car and trade shortcuts plus reload in gear/inventory. Inherits improved lighting, menu and inventory. Still requires native performance/visual acceptance and full roadmap completion.
 
 # Alpha 0.14.8 — unified menu, inventory and performance (unreleased)
 - Main menu pauses game and houses survivor, map, inventory and settings; HUD retains direct bag and minimap shortcuts, settings contain graphics quality, zoom and brightness. Back navigation preserves pause until resume.
