@@ -24,17 +24,17 @@ function create({tri,quad,box,cone,ground,rgb}){
  for(let i=0;i<n;i++){const j=(i+1)%n;quad(out,point(a,r1,i),point(a,r1,j),point(b,r2,j),point(b,r2,i),color,.84+.15*cs[i][0]);tri(out,a,point(a,r1,j),point(a,r1,i),color,.8);tri(out,b,point(b,r2,i),point(b,r2,j),color,1);}
  }
  const shirts=['#756a59','#636956','#695d58','#65717a'],trousers=['#41464a','#57584c','#3e4c49','#51483e'],skins=['#bca28b','#a78e75','#cfad8c','#9c7961'];
- function human(out,a,x,y,z,phase,walking,strike,angle,detail=true){const v=(a.variant||0)%4,zombie=!!a.zombie,p=transform(x,y,z,angle),n=detail?8:6,step=walking?Math.sin(phase*TAU):0,bob=walking?Math.abs(step)*.033:.006*Math.sin(phase*TAU),lean=zombie?.135+v*.013:0,e=a.equipped||{},skin=zombie?['#92947e','#a19e89','#89927d','#979784'][v]:skins[v],shirt=e.outer==='coat'?'#6a5747':e.outer==='raincoat'?'#8a8353':e.outer?'#485a50':zombie?shirts[v]:'#596d74',pants=zombie?trousers[v]:e.legs?'#6b6654':'#38474d',shoe=e.feet==='boots'?'#44392e':'#252d2a';
+ function human(out,a,x,y,z,phase,walking,strike,angle,detail=true){const v=(a.variant||0)%4,zombie=!!a.zombie,p=transform(x,y,z,angle),n=detail?8:6,step=walking?Math.sin(phase*TAU):0,bob=walking?Math.abs(step)*.033:.006*Math.sin(phase*TAU),lean=zombie?(a.variantType==='runner'?.21:a.variantType==='brute'?.09:.135+v*.013):0,e=a.equipped||{},skin=zombie?['#92947e','#a19e89','#89927d','#979784'][v]:skins[v],shirt=e.outer==='coat'?'#6a5747':e.outer==='raincoat'?'#8a8353':e.outer?'#485a50':zombie?shirts[v]:'#596d74',pants=zombie?trousers[v]:e.legs?'#6b6654':'#38474d',shoe=e.feet==='boots'?'#44392e':'#252d2a';
  const part=(u,h,w,wi,he,de,c)=>box(out,...p(u,h,w),wi,he,de,c,angle);
  rings(out,p,[[.68+bob,.16,.115,0,lean*.25],[.82+bob,.18,.13,0,lean*.4],[1.04+bob,.205,.135,0,lean],[1.15+bob,.13,.09,0,lean]],shirt,n);
  rings(out,p,[[.59+bob,.15,.11],[.73+bob,.172,.12]],pants,n);
  for(const side of [-1,1]){
- const stride=step*side*(zombie?(side===1?.13:.19):.24),hip=p(side*.105,.70+bob,0),knee=p(side*.115,.39+bob,stride*.55+.035),ankle=p(side*.115,.12+Math.max(0,-stride)*.23,stride);
+ const stride=step*side*(zombie?(a.variantType==='runner'?.28:side===1?.13:.19):.24),hip=p(side*.105,.70+bob,0),knee=p(side*.115,.39+bob,stride*.55+.035),ankle=p(side*.115,.12+Math.max(0,-stride)*.23,stride);
  limb(out,hip,knee,.092,.073,pants,n);limb(out,knee,ankle,.073,.052,pants,n);part(side*.115,Math.max(0,-stride)*.23,stride+.045,.14,.12,.245,shoe);
  const reach=zombie?(side===1?.27:.16)+(a.windupUntil?.12:0):side===1?strike*.48:0,arm=-stride*.55+reach,shoulder=p(side*.213,1.075+bob,lean),elbow=p(side*.26,.83+bob+reach*.34,lean+arm*.55),hand=p(side*.255,.64+bob+reach*.9,lean+arm);
  limb(out,shoulder,elbow,.072,.054,shirt,n);limb(out,elbow,hand,.055,.038,zombie?skin:shirt,n);
  const [hx,hy,hz]=hand;ellipsoid(out,hx,hy,hz,.045,.065,.044,skin,6,angle);
- if(!zombie&&side===1&&e.weapon){const tip=p(side*.255,.64+bob+reach*.9,lean+arm+.36);limb(out,hand,tip,.021,.022,'#695443',6);const [tx,ty,tz]=tip;box(out,tx,ty-.04,tz,.14,.09,.09,'#878e88',angle);}
+ if(!zombie&&side===1&&['pistol','carbine','scattergun'].includes(e.weapon)){const [wx,wy,wz]=hand;box(out,wx,wy,wz,.085,.075,e.weapon==='pistol'?.20:.50,'#505856',angle);}else if(!zombie&&side===1&&e.weapon){const tip=p(side*.255,.64+bob+reach*.9,lean+arm+.36);limb(out,hand,tip,.021,.022,'#695443',6);const [tx,ty,tz]=tip;box(out,tx,ty-.04,tz,.14,.09,.09,'#878e88',angle);}
  }
  part(0,1.13+bob,lean,.115,.10,.12,skin);
  const head=p(0,1.36+bob,lean+.018);ellipsoid(out,...head,.133,.177,.125,skin,n,angle);

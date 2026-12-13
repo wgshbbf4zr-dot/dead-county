@@ -51,3 +51,5 @@ for(const dx of [-w,w])for(const dz of [-d,d])box(out,x+dx,y,z+dz,th,h,th,c);
 for(const yy of [y,y+h]){for(const dz of [-d,d])box(out,x,yy,z+dz,w*2+th,th,th,c);for(const dx of [-w,w])box(out,x+dx,yy,z,th,th,d*2+th,c);}
 const bob=.05*Math.sin(time/180);cone(out,x,y+h+.13+bob,z,.12,.17,c,4,0);}
 module.exports={...module.exports,highlight,contactShadow:(out,x,y,z,rx=.22,rz=.14)=>Art.shadow(out,tri,x,y+.018,z,rx,rz)};
+
+function targetRing(out,x,y,z){for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;const p=(r,t)=>[x+Math.cos(t)*r,y+.026,z+Math.sin(t)*r];quad(out,p(.34,a),p(.40,a),p(.40,b),p(.34,b),'#d9b174',1);}}module.exports={...module.exports,targetRing};

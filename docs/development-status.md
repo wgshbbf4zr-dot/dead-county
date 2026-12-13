@@ -5,3 +5,5 @@ Implemented prototypes: GPU perspective 3D, streaming county, inventory/storage,
 Still incomplete: final 3D art and animation, real continuous character and vehicle physics, complete building geometry, deep weapons and medical systems, food spoilage, hunting/fishing/livestock, advanced crafting/production, autonomous NPCs and factions, world fire/decay, larger authored content and meaningful item catalog, sound/music, multiplayer/modding feasibility, native iPhone profiling and long-term balance. Roadmap release gate remains pending. No new Expo update from full-3d.
 
 0.14.1: dedicated right-thumb camera, camera-relative held movement, target-specific 3D highlights, direct opening interaction and render buffer caching. Native device testing pending.
+
+0.15.0: ranged gameplay, ammunition, sight/hearing pursuit, variants, stealth/dodge, target cycling, bounded path cache and detail budgets. Native iPhone verification and remaining roadmap systems remain pending.
