@@ -2,7 +2,7 @@
 // Coordinates are local to the streaming region to preserve precision.
 const W=require('./county'),M=require('./math3d');
 const rgb=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
-const colors={grass:['#43523a','#4a593f','#536247'],field:['#82744f','#796b45','#726440'],road:['#4b5051','#555958','#494e4e'],path:['#94866a','#8e8266','#897e62'],floor:['#9a846c','#927b65','#8a735e'],wall:['#8e7964','#887560','#957f69'],door:['#ae9674','#a58c6b','#a89172'],window:['#8e7964','#887560','#957f69'],stairs:['#8e7c63','#958168','#88745f'],tree:['#3e5037','#47583d','#4d5e41'],roof:['#666969','#707270','#777872']};
+const Art=require('./art3d'),colors=Art.palette;
 function tri(out,a,b,c,color,shade=1){const tint=typeof color==='string'?rgb(color):color;const r=Math.max(0,Math.min(1,tint[0]*shade)),g=Math.max(0,Math.min(1,tint[1]*shade)),bl=Math.max(0,Math.min(1,tint[2]*shade));for(const p of [a,b,c])out.push(p[0],p[1],p[2],r,g,bl);}
 function quad(out,a,b,c,d,color,shade){tri(out,a,b,c,color,shade);tri(out,a,c,d,color,shade);}
 function box(out,x,y,z,w,h,d,color,angle=0){const c=Math.cos(angle),s=Math.sin(angle),p=(a,b,k)=>[x+a*c+k*s,y+b,z-a*s+k*c],a=p(-w/2,0,-d/2),b=p(w/2,0,-d/2),e=p(-w/2,0,d/2),f=p(w/2,0,d/2),A=p(-w/2,h,-d/2),B=p(w/2,h,-d/2),E=p(-w/2,h,d/2),F=p(w/2,h,d/2);quad(out,A,E,F,B,color,1.10);quad(out,a,b,B,A,color,.75);quad(out,b,f,F,B,color,.88);quad(out,f,e,E,F,color,.94);quad(out,e,a,A,E,color,.66);quad(out,a,e,f,b,color,.55);}
@@ -10,7 +10,7 @@ function ground(out,x,y,z,color,size=1){const h=size/2;quad(out,[x-h,y,z-h],[x-h
 function cone(out,x,y,z,r,h,color,n=8,top=.08){for(let i=0;i<n;i++){const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;quad(out,[x+Math.cos(a)*r,y,z+Math.sin(a)*r],[x+Math.cos(b)*r,y,z+Math.sin(b)*r],[x+Math.cos(b)*r*top,y+h,z+Math.sin(b)*r*top],[x+Math.cos(a)*r*top,y+h,z+Math.sin(a)*r*top],color,.79+.2*Math.cos(a));}}
 const Models=require('./models3d').create({tri,quad,box,cone,ground,rgb});
 function buildingTile(out,t,x,y,z,state,cut,detail){const k=W.key(t.x,t.y,t.z),open=state.changes[k]==='open',f=t.furniture;let h=cut?.32:2.55;const wall=['warehouse','factory'].includes(t.type)?'#858b89':['clinic','hospital'].includes(t.type)?'#c2c6b8':'#aaa18f';
- if(t.kind==='wall'){box(out,x,y,z,.98,h,.98,wall);if(!cut&&detail){box(out,x,y+.04,z,1.01,.12,1.01,'#655f52');box(out,x,y+h-.09,z,1.01,.09,1.01,'#beb6a0');if(['warehouse','factory'].includes(t.type)){for(let i=1;i<4;i++)box(out,x,y+i*.58,z,1.008,.025,1.008,'#646c69');}else{for(let i=1;i<3;i++)box(out,x,y+i*.78,z,1.004,.018,1.004,'#8b8170');}}}
+ if(t.kind==='wall'){box(out,x,y,z,.98,h,.98,wall);if(!cut&&detail){if(t.r%3===0){box(out,x+.24,y+.17,z+.493,.18,.38,.008,'#807765');box(out,x-.19,y+1.12,z-.493,.13,.24,.008,'#928473');}box(out,x,y+.04,z,1.01,.12,1.01,'#655f52');box(out,x,y+h-.09,z,1.01,.09,1.01,'#beb6a0');if(['warehouse','factory'].includes(t.type)){for(let i=1;i<4;i++)box(out,x,y+i*.58,z,1.008,.025,1.008,'#646c69');}else{for(let i=1;i<3;i++)box(out,x,y+i*.78,z,1.004,.018,1.004,'#8b8170');}}}
  if(t.kind==='window'){if(cut)box(out,x,y,z,.98,.30,.98,wall);else{box(out,x,y,z,.98,.78,.98,wall);box(out,x,y+1.93,z,.98,.62,.98,wall);for(const dx of [-.42,.42])box(out,x+dx,y+.78,z,.14,1.15,.98,wall);if(!open){box(out,x,y+.86,z,.65,1.02,.08,'#526e76');box(out,x,y+.86,z,.08,1.02,.65,'#526e76');}}}
  if(t.kind==='door'){if(!cut){box(out,x-.43,y,z,.12,2.4,.15,'#79634c');box(out,x+.43,y,z,.12,2.4,.15,'#79634c');box(out,x,y+2.35,z,.98,.12,.15,'#79634c');}if(!open&&!cut){box(out,x,y,z,.78,2.3,.12,'#76563c');if(detail){for(const yy of [.22,1.29])box(out,x,y+yy,z+.065,.58,.77,.024,'#937653');box(out,x+.27,y+1.05,z+.085,.09,.06,.07,'#b1a580');}}else if(open&&!cut)box(out,x-.39,y,z+.38,.12,2.3,.76,'#76563c');}
  if(t.kind==='stairs'){for(let i=0;i<5;i++)box(out,x,y,z-.4+i*.2,.75,.13+i*.11,.18,'#8e795d');}
@@ -29,8 +29,10 @@ function regionMesh(state,ox,oy,radius,detail=true){const out=[],p=state.player,
 for(let y=oy-radius;y<=oy+radius;y++)for(let x=ox-radius;x<=ox+radius;x++){const t=W.tile(x,y,level),a=x-ox,b=y-oy;if(t.kind==='void')continue;ground(out,a,base,b,(colors[t.kind]||colors.grass)[t.r%3]);if(t.kind==='road'&&t.lane&&t.r%3!==0){if(t.laneAxis==='y')box(out,a,base+.008,b,.045,.009,.56,'#b7b28d');else box(out,a,base+.008,b,.56,.009,.045,'#b7b28d');}
 if(t.kind==='field'&&detail)for(const d of [-.25,.25])box(out,a+d,base+.006,b,.045,.01,.82,'#554c36');
 if(t.kind==='grass'&&detail&&t.r%5===0)cone(out,a+.2,base,b-.2,.09,.17,'#6d814d',4);
+const localDetail=detail&&Math.max(Math.abs(a),Math.abs(b))<=12;
+if(localDetail){Art.decorate(out,t,a,base,b,{tri,ground,box,cone});if(t.kind==='tree'||t.furniture)Art.shadow(out,tri,a+.09,base+.007,b+.08,t.kind==='tree'?.47:.43,t.kind==='tree'?.39:.35);}
 const cut=!!inside&&t.building===inside;
-buildingTile(out,t,a,base,b,state,cut,detail&&Math.max(Math.abs(a),Math.abs(b))<=12);
+buildingTile(out,t,a,base,b,state,cut,localDetail);
 }
 for(const [k,b] of Object.entries(state.life?.structures||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;for(let i=0;i<4;i++)box(out,x-ox,base+.17+i*.27,y-oy,.93,.21,.19,'#9b7955');for(const dx of [-.38,.38])box(out,x-ox+dx,base,y-oy,.12,1.35,.20,'#67533d');}
 for(const [k,f] of Object.entries(state.life?.farms||{})){const [x,y,z]=k.split(',').map(Number);if(z!==level||Math.abs(x-ox)>radius||Math.abs(y-oy)>radius)continue;ground(out,x-ox,base+.01,y-oy,'#654c35',.86);for(const dx of [-.22,.22])for(const dy of [-.22,.22])cone(out,x-ox+dx,base+.02,y-oy+dy,.11,.14+Math.min(.4,f.growth/250),'#648148',5,.1);}
@@ -48,4 +50,4 @@ function highlight(out,t,ox,oy,time=0){const F=require('./focus'),b=F.bounds(t),
 for(const dx of [-w,w])for(const dz of [-d,d])box(out,x+dx,y,z+dz,th,h,th,c);
 for(const yy of [y,y+h]){for(const dz of [-d,d])box(out,x,yy,z+dz,w*2+th,th,th,c);for(const dx of [-w,w])box(out,x+dx,yy,z,th,th,d*2+th,c);}
 const bob=.05*Math.sin(time/180);cone(out,x,y+h+.13+bob,z,.12,.17,c,4,0);}
-module.exports={...module.exports,highlight};
+module.exports={...module.exports,highlight,contactShadow:(out,x,y,z,rx=.22,rz=.14)=>Art.shadow(out,tri,x,y+.018,z,rx,rz)};

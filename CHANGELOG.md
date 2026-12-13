@@ -1,3 +1,8 @@
+# Alpha 0.14.6 — worn survival visual overhaul
+- Original Project Zomboid-inspired muted colors, world-space material grain, weather-dependent fog and wet-weather darkening, warm indoor color grading, contact-shadow geometry, road cracks, floor seams, grass and small debris.
+- Asymmetric zombie gait, muted clothing and vehicle wear. Existing true 3D camera, compact HUD and improved minimap retained. FAST skips detailed grain and nearby decorative geometry.
+- Explicitly approved iPhone alpha preview. No copied assets, no native device visual or shader execution verification yet. Final release gate remains unchanged.
+
 # Alpha 0.14.5 — unreleased refined 3D models
 - Original rounded low-poly human meshes, articulated elbow/knee segments, shaped heads, clothing, footwear and facial details; equipped clothing and carried bags visible, generic held weapon representation; zombie variants.
 - Three differentiated vehicle silhouettes with polygonal tires, rims, angled glazing, bumpers, lamps and details. More recognizable furniture and organic tree crowns, door panels, wall trim.

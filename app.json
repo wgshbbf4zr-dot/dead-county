@@ -2,7 +2,7 @@
   "expo": {
     "name": "Dead County",
     "slug": "dead-county",
-    "version": "0.14.5",
+    "version": "0.14.6",
     "orientation": "landscape",
     "userInterfaceStyle": "dark",
     "ios": {

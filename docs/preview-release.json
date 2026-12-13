@@ -1,6 +1,6 @@
 {
   "channel": "iphone-test",
-  "approvedVersion": "0.14.2",
+  "approvedVersion": "0.14.6",
   "production": false,
-  "scope": "User explicitly approved publication of Alpha 0.14.2 for iPhone testing. Final release gate remains pending."
+  "scope": "User explicitly approved publication of Alpha 0.14.6 iPhone preview. Final release gate unchanged."
 }

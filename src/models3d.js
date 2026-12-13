@@ -23,15 +23,15 @@ function create({tri,quad,box,cone,ground,rgb}){
  function limb(out,a,b,r1,r2,color,n=6){const v=b.map((x,i)=>x-a[i]),len=Math.hypot(...v)||1e-8,d=v.map(x=>x/len),ref=Math.abs(d[1])>.9?[1,0,0]:[0,1,0],cross=(u,w)=>[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],raw=cross(d,ref),l=Math.hypot(...raw)||1,u=raw.map(x=>x/l),w=cross(d,u),cs=circle(n),point=(p,r,i)=>p.map((x,k)=>x+r*(u[k]*cs[i][0]+w[k]*cs[i][1]));
  for(let i=0;i<n;i++){const j=(i+1)%n;quad(out,point(a,r1,i),point(a,r1,j),point(b,r2,j),point(b,r2,i),color,.84+.15*cs[i][0]);tri(out,a,point(a,r1,j),point(a,r1,i),color,.8);tri(out,b,point(b,r2,i),point(b,r2,j),color,1);}
  }
- const shirts=['#756554','#697260','#67555c','#63778b'],trousers=['#41464a','#57584c','#3e4c49','#51483e'],skins=['#bca28b','#a78e75','#cfad8c','#9c7961'];
- function human(out,a,x,y,z,phase,walking,strike,angle,detail=true){const v=(a.variant||0)%4,zombie=!!a.zombie,p=transform(x,y,z,angle),n=detail?8:6,step=walking?Math.sin(phase*TAU):0,bob=walking?Math.abs(step)*.033:.006*Math.sin(phase*TAU),lean=zombie?.105:0,e=a.equipped||{},skin=zombie?['#8d9b7c','#a0a18a','#7f927a','#939780'][v]:skins[v],shirt=e.outer==='coat'?'#6a5747':e.outer==='raincoat'?'#8a8353':e.outer?'#485a50':zombie?shirts[v]:'#526e7c',pants=zombie?trousers[v]:e.legs?'#6b6654':'#38474d',shoe=e.feet==='boots'?'#44392e':'#252d2a';
+ const shirts=['#756a59','#636956','#695d58','#65717a'],trousers=['#41464a','#57584c','#3e4c49','#51483e'],skins=['#bca28b','#a78e75','#cfad8c','#9c7961'];
+ function human(out,a,x,y,z,phase,walking,strike,angle,detail=true){const v=(a.variant||0)%4,zombie=!!a.zombie,p=transform(x,y,z,angle),n=detail?8:6,step=walking?Math.sin(phase*TAU):0,bob=walking?Math.abs(step)*.033:.006*Math.sin(phase*TAU),lean=zombie?.135+v*.013:0,e=a.equipped||{},skin=zombie?['#92947e','#a19e89','#89927d','#979784'][v]:skins[v],shirt=e.outer==='coat'?'#6a5747':e.outer==='raincoat'?'#8a8353':e.outer?'#485a50':zombie?shirts[v]:'#596d74',pants=zombie?trousers[v]:e.legs?'#6b6654':'#38474d',shoe=e.feet==='boots'?'#44392e':'#252d2a';
  const part=(u,h,w,wi,he,de,c)=>box(out,...p(u,h,w),wi,he,de,c,angle);
  rings(out,p,[[.68+bob,.16,.115,0,lean*.25],[.82+bob,.18,.13,0,lean*.4],[1.04+bob,.205,.135,0,lean],[1.15+bob,.13,.09,0,lean]],shirt,n);
  rings(out,p,[[.59+bob,.15,.11],[.73+bob,.172,.12]],pants,n);
  for(const side of [-1,1]){
- const stride=step*side*(zombie?.17:.24),hip=p(side*.105,.70+bob,0),knee=p(side*.115,.39+bob,stride*.55+.035),ankle=p(side*.115,.12+Math.max(0,-stride)*.23,stride);
+ const stride=step*side*(zombie?(side===1?.13:.19):.24),hip=p(side*.105,.70+bob,0),knee=p(side*.115,.39+bob,stride*.55+.035),ankle=p(side*.115,.12+Math.max(0,-stride)*.23,stride);
  limb(out,hip,knee,.092,.073,pants,n);limb(out,knee,ankle,.073,.052,pants,n);part(side*.115,Math.max(0,-stride)*.23,stride+.045,.14,.12,.245,shoe);
- const reach=zombie?.22+(a.windupUntil?.12:0):side===1?strike*.48:0,arm=-stride*.55+reach,shoulder=p(side*.213,1.075+bob,lean),elbow=p(side*.26,.83+bob+reach*.34,lean+arm*.55),hand=p(side*.255,.64+bob+reach*.9,lean+arm);
+ const reach=zombie?(side===1?.27:.16)+(a.windupUntil?.12:0):side===1?strike*.48:0,arm=-stride*.55+reach,shoulder=p(side*.213,1.075+bob,lean),elbow=p(side*.26,.83+bob+reach*.34,lean+arm*.55),hand=p(side*.255,.64+bob+reach*.9,lean+arm);
  limb(out,shoulder,elbow,.072,.054,shirt,n);limb(out,elbow,hand,.055,.038,zombie?skin:shirt,n);
  const [hx,hy,hz]=hand;ellipsoid(out,hx,hy,hz,.045,.065,.044,skin,6,angle);
  if(!zombie&&side===1&&e.weapon){const tip=p(side*.255,.64+bob+reach*.9,lean+arm+.36);limb(out,hand,tip,.021,.022,'#695443',6);const [tx,ty,tz]=tip;box(out,tx,ty-.04,tz,.14,.09,.09,'#878e88',angle);}
@@ -49,7 +49,7 @@ function create({tri,quad,box,cone,ground,rgb}){
  const low=[[-w*.44,base,off-half],[w*.44,base,off-half],[w*.44,base,off+half],[-w*.44,base,off+half]],high=[[-w*.37,roof,off-half+.10],[w*.37,roof,off-half+.10],[w*.37,roof,off+half-.18],[-w*.37,roof,off+half-.18]];
  for(let i=0;i<4;i++){const j=(i+1)%4;quad(out,p(...low[i]),p(...low[j]),p(...high[j]),p(...high[i]),van&&i!==2?body:'#51686e',.86+i*.05);}quad(out,...high.map(v=>p(...v)),body,1.05);
  for(const side of [-1,1]){wheel(out,p,side*w*.49,len*.31,.22,detail?12:8);wheel(out,p,side*w*.49,-len*.31,.22,detail?12:8);part(side*w*.35,.43,len/2+.006,.16,.10,.025,'#e5dfb8');part(side*w*.36,.40,-len/2-.006,.13,.10,.025,'#ae4e40');if(detail){part(side*w*.51,.75,.19,.12,.09,.13,'#505956');part(side*w*.506,.57,-.04,.018,.04,.13,'#bac0b5');part(side*w*.505,.37,0,.012,.025,len*.64,'#3f4a49');part(side*w*.405,.68,off,.035,.30,.04,body);}}
- part(0,.42,len/2+.017,.39,.09,.03,'#3c4544');part(0,.31,-len/2-.018,.24,.08,.03,'#c7c5a6');if(detail){for(let i=0;i<3;i++)part(0,.39+i*.026,len/2+.035,.31,.011,.012,'#8e9995');part(0,.625,len*.32,.54,.015,.25,tint(body,1.07));}
+ part(0,.42,len/2+.017,.39,.09,.03,'#3c4544');part(0,.31,-len/2-.018,.24,.08,.03,'#c7c5a6');if(detail){for(const side of [-1,1]){part(side*w*.505,.27,-len*.18,.014,.075,.29,'#776b59');part(side*w*.505,.39,len*.20,.015,.025,.17,'#89877a');}for(let i=0;i<3;i++)part(0,.39+i*.026,len/2+.035,.31,.011,.012,'#8e9995');part(0,.625,len*.32,.54,.015,.25,tint(body,1.07));}
  }
  function tree(out,x,y,z,seed,detail){const r=seed%3,ht=1.65+(seed%5)*.11;limb(out,[x,y,z],[x+.07,y+ht,z-.045],.14,.075,'#68533d',7);
  if(detail)for(const [dx,dz] of [[-.31,.14],[.28,.19],[.03,-.31]])limb(out,[x,y+ht*.7,z],[x+dx,y+ht+.22,z+dz],.07,.035,'#725b41',5);
