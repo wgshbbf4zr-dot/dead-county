@@ -1,3 +1,8 @@
+# Alpha 0.14.8 — unified menu, inventory and performance (unreleased)
+- Main menu pauses game and houses survivor, map, inventory and settings; HUD retains direct bag and minimap shortcuts, settings contain graphics quality, zoom and brightness. Back navigation preserves pause until resume.
+- Two-pane inventory on wide landscape, compact tabs on narrow screens, search/category/weight sorting, selected-container transfer, capacity-aware take stack/all, equip/use/store/drop actions. Existing saves unchanged.
+- Bounded local pose mesh cache avoids rebuilding repeated actor geometry; cached candidate queries and movement-distance animation phase. Native device frame rate, interaction and shader validation pending. Includes 0.14.7 lighting fixes; no new Expo preview approval.
+
 # Alpha 0.14.7 — lighting visibility hotfix (unreleased)
 - Higher minimum ambient lighting, reduced storm/night darkening and gamma lift. Fog begins at least ten tiles from the player, rather than the camera. Near-player fill preserves silhouettes. Four persisted brightness presets. Bounded procedural grain arithmetic avoids large intermediate values on mobile GPUs. Native shader and device visibility still require verification. No new Expo preview approval.
 
